@@ -4,7 +4,7 @@ module MinitestPlus
   # A single reading.
   class Gauge
     def reading
-      '1'
+      1
     end
   end
 end
