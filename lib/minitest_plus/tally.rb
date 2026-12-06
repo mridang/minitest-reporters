@@ -5,6 +5,11 @@ require_relative 'printable'
 module MinitestPlus
   # A counter of covered lines.
   class Tally
+    LEVELS = {
+      low: 'low',
+      medium: 'medium',
+      high: 'high'
+    }.freeze
 
     attr_accessor :count
 
