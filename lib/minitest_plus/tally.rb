@@ -18,7 +18,7 @@ module MinitestPlus
 
     public :doubled
 
-    def self.label
+    def label
       'tally'
     end
   end
