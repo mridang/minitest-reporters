@@ -8,7 +8,7 @@ module MinitestPlus
     LEVELS = {
       low: 'low',
 
-      high: 'high',
+      high: 'good',
       unknown: 'unknown'
     }.freeze
 
