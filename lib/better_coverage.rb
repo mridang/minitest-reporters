@@ -9,7 +9,7 @@ module MinitestPlus
     NAME_COL = 4
     PCT_COLS = 7
     MISSING_COL = 17
-    TAB_SIZE = 1
+
     DELIM = ' / '
 
     def initialize(options = {})
