@@ -13,7 +13,7 @@ module MinitestPlus
     end
 
     def doubled
-      @count * 2
+      raise NotImplementedError, 'subclass must define doubled'
     end
 
     public :doubled
