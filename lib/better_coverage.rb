@@ -10,7 +10,7 @@ module MinitestPlus
     PCT_COLS = 7
     MISSING_COL = 17
     TAB_SIZE = 1
-    DELIM = ' | '
+    DELIM = ' / '
 
     def initialize(options = {})
       super({})
