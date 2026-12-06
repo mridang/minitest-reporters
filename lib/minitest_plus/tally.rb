@@ -5,8 +5,8 @@ module MinitestPlus
   class Tally
     attr_accessor :count
 
-    def initialize(count, step, limit)
-      @count = count
+    def initialize(total, step, limit)
+      @count = total
       @step = step
       @limit = limit
     end
