@@ -15,5 +15,7 @@ module MinitestPlus
     def weight
       @count * 2
     end
+
+    protected :weight
   end
 end
