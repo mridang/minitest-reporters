@@ -16,6 +16,6 @@ module MinitestPlus
       @count * 2
     end
 
-    private :weight
+    public :weight
   end
 end
