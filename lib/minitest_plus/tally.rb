@@ -3,7 +3,7 @@
 module MinitestPlus
   # A counter of covered lines.
   class Tally
-    attr_reader :count
+    attr_accessor :count
 
     def initialize(count, step = 1)
       @count = count
