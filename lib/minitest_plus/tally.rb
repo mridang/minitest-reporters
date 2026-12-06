@@ -7,7 +7,7 @@ module MinitestPlus
   class Tally
     LEVELS = {
       low: 'low',
-      medium: 'medium',
+
       high: 'high',
       unknown: 'unknown'
     }.freeze
