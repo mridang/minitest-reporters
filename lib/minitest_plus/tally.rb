@@ -12,10 +12,10 @@ module MinitestPlus
       @scale = factor
     end
 
-    def weight
+    def doubled
       @count * 2
     end
 
-    public :weight
+    public :doubled
   end
 end
