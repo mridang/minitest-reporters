@@ -8,7 +8,8 @@ module MinitestPlus
     LEVELS = {
       low: 'low',
       medium: 'medium',
-      high: 'high'
+      high: 'high',
+      unknown: 'unknown'
     }.freeze
 
     attr_accessor :count
