@@ -3,7 +3,7 @@
 require_relative 'printable'
 
 module MinitestPlus
-  # A counter of covered lines.
+  # A counter of covered lines, one per test.
   class Tally
     LEVELS = {
       low: 'low',
