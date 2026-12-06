@@ -11,5 +11,9 @@ module MinitestPlus
       @limit = limit
       @scale = factor
     end
+
+    def weight
+      @count * 2
+    end
   end
 end
