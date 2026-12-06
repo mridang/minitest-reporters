@@ -15,6 +15,8 @@ module MinitestPlus
     attr_accessor :count
 
     def initialize(total, step, limit, factor:)
+      raise TypeError, 'total must be an Integer' unless total.is_a?(Integer)
+
       @count = total
       @step = step
       @limit = limit
