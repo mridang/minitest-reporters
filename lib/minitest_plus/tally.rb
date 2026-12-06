@@ -1,8 +1,11 @@
 # frozen_string_literal: true
 
+require_relative 'printable'
+
 module MinitestPlus
   # A counter of covered lines.
   class Tally
+    include Printable
     attr_accessor :count
 
     def initialize(total, step, limit, factor:)
