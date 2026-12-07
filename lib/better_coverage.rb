@@ -7,15 +7,15 @@ module MinitestPlus
   # Displays SimpleCov coverage data in Jest's console format
   class BetterCoverage < Minitest::Reporters::BaseReporter # rubocop:disable Metrics/ClassLength
     # Width of the leading file name column, before it grows to fit the longest path.
-    NAME_COL = 4
+    NAME_COL = 4 # :nodoc:
     # Width of the percentage column.
-    PCT_COLS = 7
+    PCT_COLS = 7 # :nodoc:
     # Width of the uncovered lines column.
-    MISSING_COL = 17
+    MISSING_COL = 17 # :nodoc:
     # Indentation, in characters, applied per directory level in the file tree.
-    TAB_SIZE = 1
+    TAB_SIZE = 1 # :nodoc:
     # Separator placed between table columns.
-    DELIM = ' | '
+    DELIM = ' | ' # :nodoc:
 
     # Creates a reporter that prints the coverage table once the test run finishes.
     #
