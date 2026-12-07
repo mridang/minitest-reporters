@@ -23,7 +23,7 @@
         "docker run --rm --interactive --tty ruby-repl"
       ],
       "docgen": [
-        "bundle exec rake rdoc"
+        "bundle exec rake docs"
       ]
     }
   }
