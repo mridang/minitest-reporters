@@ -7,9 +7,15 @@ require 'pathname'
 require 'time'
 
 module MinitestPlus
-  class BetterJUnit < Minitest::Reporters::BaseReporter # rubocop:disable Metrics/ClassLength,Style/Documentation
+  # Minitest reporter that writes the test results as a JUnit XML report.
+  class BetterJUnit < Minitest::Reporters::BaseReporter # rubocop:disable Metrics/ClassLength
+    # Path of the XML report when no +:path+ option is given.
     DEFAULT_PATH = 'test/reports/junit.xml'
 
+    # Creates a reporter that writes a JUnit XML report when the test run finishes.
+    #
+    # Supported keys in +options+ are +:path+ (default DEFAULT_PATH), +:base_path+ (default the
+    # current directory) and +:include_timestamp+ (default false).
     def initialize(options = {})
       super({})
       @path = options[:path] || DEFAULT_PATH
@@ -17,6 +23,7 @@ module MinitestPlus
       @include_timestamp = options[:include_timestamp] || false
     end
 
+    # Creates the report directory if needed and writes the JUnit XML report to the configured path.
     def report
       super
       FileUtils.mkdir_p(File.dirname(@path))
