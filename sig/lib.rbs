@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module MinitestPlus
-  VERSION: String
+  VERSION_NUMBER: String
 
   class BetterCoverage < Minitest::Reporters::BaseReporter
     DEFAULT_MAX_COLS: Integer

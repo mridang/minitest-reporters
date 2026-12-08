@@ -4,7 +4,7 @@ require_relative 'lib/minitest_plus/version'
 
 Gem::Specification.new do |gemspec|
   gemspec.name = 'better_coverage'
-  gemspec.version = MinitestPlus::VERSION
+  gemspec.version = MinitestPlus::VERSION_NUMBER
   gemspec.platform = Gem::Platform::RUBY
   gemspec.authors = ['Mridang Agarwalla']
   gemspec.email = ['mridang.agarwalla@gmail.com']
