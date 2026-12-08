@@ -13,7 +13,7 @@ module MinitestPlus
     DEFAULT_PATH = 'test/reports/junit.xml'
     private_constant :DEFAULT_PATH
 
-    # Creates the report directory if needed and writes the JUnit XML report to the configured path.
+    # Writes the JUnit XML report to the configured path, creating its parent directories first.
     def report
       super
       FileUtils.mkdir_p(File.dirname(@path))
