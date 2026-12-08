@@ -6,6 +6,9 @@ module MinitestPlus
   # Jest-style coverage reporter for Minitest
   # Displays SimpleCov coverage data in Jest's console format
   class BetterCoverage < Minitest::Reporters::BaseReporter # rubocop:disable Metrics/ClassLength
+    # Width, in characters, of the coverage table when no +:max_cols+ option is given.
+    DEFAULT_MAX_COLS = 80
+
     # Width of the leading file name column, before it grows to fit the longest path.
     NAME_COL = 4 # :nodoc:
     # Width of the percentage column.
@@ -22,7 +25,7 @@ module MinitestPlus
     # Supported keys in +options+ are +:max_cols+ (default 80), +:skip_empty+ and +:skip_full+.
     def initialize(options = {})
       super({})
-      @max_cols = options[:max_cols] || 80
+      @max_cols = options[:max_cols] || DEFAULT_MAX_COLS
       @skip_empty = options[:skip_empty] || false
       @skip_full = options[:skip_full] || false
     end
