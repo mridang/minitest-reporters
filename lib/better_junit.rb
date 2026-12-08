@@ -13,6 +13,13 @@ module MinitestPlus
     DEFAULT_PATH = 'test/reports/junit.xml'
     private_constant :DEFAULT_PATH
 
+    # Creates the report directory if needed and writes the JUnit XML report to the configured path.
+    def report
+      super
+      FileUtils.mkdir_p(File.dirname(@path))
+      File.write(@path, build_xml)
+    end
+
     # Creates a reporter that writes a JUnit XML report when the test run finishes.
     #
     # Supported keys in +options+ are +:path+ (default DEFAULT_PATH), +:base_path+ (default the
@@ -22,13 +29,6 @@ module MinitestPlus
       @path = options[:path] || DEFAULT_PATH
       @base_path = options[:base_path] || Dir.pwd
       @include_timestamp = options[:include_timestamp] || false
-    end
-
-    # Creates the report directory if needed and writes the JUnit XML report to the configured path.
-    def report
-      super
-      FileUtils.mkdir_p(File.dirname(@path))
-      File.write(@path, build_xml)
     end
 
     private
