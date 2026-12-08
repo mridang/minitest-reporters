@@ -51,7 +51,7 @@ module MinitestPlus
     @base_path: String
     @include_timestamp: bool
 
-    def initialize: (?options opts) -> void
+    def initialize: (options opts) -> void
     def report: () -> void
 
     private

@@ -50,11 +50,11 @@ class BetterJUnitTest < Minitest::Test
   end
 
   def setup
-    @reporter = MinitestPlus::BetterJUnit.new
+    @reporter = MinitestPlus::BetterJUnit.new({})
   end
 
   def test_initialize_with_defaults
-    reporter = MinitestPlus::BetterJUnit.new
+    reporter = MinitestPlus::BetterJUnit.new({})
 
     assert_equal 'test/reports/junit.xml', reporter.instance_variable_get(:@path)
     assert_equal Dir.pwd, reporter.instance_variable_get(:@base_path)
@@ -268,7 +268,7 @@ class BetterJUnitTest < Minitest::Test
   def test_report_creates_default_directory_when_missing
     Dir.mktmpdir do |dir|
       Dir.chdir(dir) do
-        reporter = MinitestPlus::BetterJUnit.new
+        reporter = MinitestPlus::BetterJUnit.new({})
         reporter.start
         reporter.tests = [passed_test]
 

@@ -59,7 +59,7 @@ require 'minitest/reporters'
 require 'better_junit'
 
 Minitest::Reporters.use! [
-  MinitestPlus::BetterJUnit.new
+  MinitestPlus::BetterJUnit.new({})
 ]
 ```
 

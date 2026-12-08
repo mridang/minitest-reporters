@@ -24,7 +24,7 @@ module MinitestPlus
     #
     # Supported keys in +options+ are +:path+ (default DEFAULT_PATH), +:base_path+ (default the
     # current directory) and +:include_timestamp+ (default false).
-    def initialize(options = {})
+    def initialize(options)
       super({})
       @path = options[:path] || DEFAULT_PATH
       @base_path = options[:base_path] || Dir.pwd
