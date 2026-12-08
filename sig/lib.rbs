@@ -41,7 +41,7 @@ module MinitestPlus
     def red: (String text) -> String
   end
 
-  class BetterJUnit < Minitest::Reporters::BaseReporter
+  class BetterJunit < Minitest::Reporters::BaseReporter
     type options = Hash[Symbol, untyped]
     type suite_stats = Hash[Symbol, untyped]
 

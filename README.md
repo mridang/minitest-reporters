@@ -44,13 +44,13 @@ MinitestPlus::CoverageReporter.new(
 )
 ```
 
-## BetterJUnit
+## BetterJunit
 
-**BetterJUnit** is a Minitest reporter that aggregates **all** test suites into a single JUnit XML file.
+**BetterJunit** is a Minitest reporter that aggregates **all** test suites into a single JUnit XML file.
 
 ##### Why?
 
-The built-in `Minitest::Reporters::JUnitReporter` writes one XML file per test class (e.g. `TEST-CalculatorTest.xml`, `TEST-StringTest.xml`, ...). Most CI test-result consumers — GitHub Actions test annotators, Buildkite test analytics, CircleCI insights, etc. — expect a **single** combined artefact. `BetterJUnit` emits exactly that: one `<testsuites>` document containing every `<testsuite>`, with the same field set as the upstream reporter (so it stays interoperable with every standard JUnit consumer).
+The built-in `Minitest::Reporters::JUnitReporter` writes one XML file per test class (e.g. `TEST-CalculatorTest.xml`, `TEST-StringTest.xml`, ...). Most CI test-result consumers — GitHub Actions test annotators, Buildkite test analytics, CircleCI insights, etc. — expect a **single** combined artefact. `BetterJunit` emits exactly that: one `<testsuites>` document containing every `<testsuite>`, with the same field set as the upstream reporter (so it stays interoperable with every standard JUnit consumer).
 
 In your `test/test_helper.rb`:
 
@@ -59,7 +59,7 @@ require 'minitest/reporters'
 require 'better_junit'
 
 Minitest::Reporters.use! [
-  MinitestPlus::BetterJUnit.new({})
+  MinitestPlus::BetterJunit.new({})
 ]
 ```
 
@@ -68,7 +68,7 @@ The combined report is written to `test/reports/junit.xml` by default.
 #### Options
 
 ```ruby
-MinitestPlus::BetterJUnit.new(
+MinitestPlus::BetterJunit.new(
   path: 'build/reports/junit.xml',  # Output file path (default: 'test/reports/junit.xml')
   base_path: Dir.pwd,               # Base for relative file paths in XML (default: Dir.pwd)
   include_timestamp: true           # Add ISO8601 timestamp per suite (default: false)
@@ -78,7 +78,7 @@ MinitestPlus::BetterJUnit.new(
 The `path` option accepts any path — nested directories are created automatically:
 
 ```ruby
-MinitestPlus::BetterJUnit.new(path: 'out/deeply/nested/results/my-custom-junit.xml')
+MinitestPlus::BetterJunit.new(path: 'out/deeply/nested/results/my-custom-junit.xml')
 ```
 
 #### Sample output

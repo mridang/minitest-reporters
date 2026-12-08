@@ -50,7 +50,7 @@ module Minitest
 end
 
 # Builder::XmlMarkup interface — explicit declarations for every tag and
-# helper that BetterJUnit calls. Builder uses method_missing for arbitrary
+# helper that BetterJunit calls. Builder uses method_missing for arbitrary
 # elements, so we declare each tag we emit by name.
 module Builder
   class XmlMarkup

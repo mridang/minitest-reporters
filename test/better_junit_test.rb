@@ -50,11 +50,11 @@ class BetterJUnitTest < Minitest::Test
   end
 
   def setup
-    @reporter = MinitestPlus::BetterJUnit.new({})
+    @reporter = MinitestPlus::BetterJunit.new({})
   end
 
   def test_initialize_with_defaults
-    reporter = MinitestPlus::BetterJUnit.new({})
+    reporter = MinitestPlus::BetterJunit.new({})
 
     assert_equal 'test/reports/junit.xml', reporter.instance_variable_get(:@path)
     assert_equal Dir.pwd, reporter.instance_variable_get(:@base_path)
@@ -62,7 +62,7 @@ class BetterJUnitTest < Minitest::Test
   end
 
   def test_initialize_with_options
-    reporter = MinitestPlus::BetterJUnit.new(
+    reporter = MinitestPlus::BetterJunit.new(
       path: 'build/reports/custom.xml',
       base_path: '/tmp',
       include_timestamp: true
@@ -74,7 +74,7 @@ class BetterJUnitTest < Minitest::Test
   end
 
   def test_default_path_constant
-    assert_equal 'test/reports/junit.xml', MinitestPlus::BetterJUnit.const_get(:DEFAULT_PATH)
+    assert_equal 'test/reports/junit.xml', MinitestPlus::BetterJunit.const_get(:DEFAULT_PATH)
   end
 
   # rubocop:disable-next Metrics/AbcSize
@@ -154,7 +154,7 @@ class BetterJUnitTest < Minitest::Test
   end
 
   def test_build_xml_includes_timestamp_attribute_when_enabled
-    reporter = MinitestPlus::BetterJUnit.new(include_timestamp: true)
+    reporter = MinitestPlus::BetterJunit.new(include_timestamp: true)
     reporter.tests = [passed_test]
 
     doc = REXML::Document.new(reporter.send(:build_xml))
@@ -251,7 +251,7 @@ class BetterJUnitTest < Minitest::Test
   def test_report_writes_well_formed_file_to_configured_path
     Dir.mktmpdir do |dir|
       path = File.join(dir, 'nested', 'junit.xml')
-      reporter = MinitestPlus::BetterJUnit.new(path: path)
+      reporter = MinitestPlus::BetterJunit.new(path: path)
       reporter.start
       reporter.tests = [passed_test]
 
@@ -268,7 +268,7 @@ class BetterJUnitTest < Minitest::Test
   def test_report_creates_default_directory_when_missing
     Dir.mktmpdir do |dir|
       Dir.chdir(dir) do
-        reporter = MinitestPlus::BetterJUnit.new({})
+        reporter = MinitestPlus::BetterJunit.new({})
         reporter.start
         reporter.tests = [passed_test]
 
