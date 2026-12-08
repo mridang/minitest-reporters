@@ -5,7 +5,7 @@ require 'minitest/reporters'
 module MinitestPlus
   # Jest-style coverage reporter for Minitest
   # Displays SimpleCov coverage data in Jest's console format
-  class BetterCoverage < Minitest::Reporters::BaseReporter # rubocop:disable Metrics/ClassLength
+  class CoverageReporter < Minitest::Reporters::BaseReporter # rubocop:disable Metrics/ClassLength
     # Width, in characters, of the coverage table when no +:max_cols+ option is given.
     DEFAULT_MAX_COLS = 80
 

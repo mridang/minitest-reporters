@@ -24,7 +24,7 @@ require 'minitest/reporters'
 require 'better_coverage'
 
 Minitest::Reporters.use! [
-  MinitestPlus::BetterCoverage.new({})
+  MinitestPlus::CoverageReporter.new({})
 ]
 ```
 
@@ -37,7 +37,7 @@ bundle exec rake test
 #### Options
 
 ```ruby
-MinitestPlus::BetterCoverage.new(
+MinitestPlus::CoverageReporter.new(
   max_cols: 120,     # Terminal width (default: 80)
   skip_empty: true,  # Skip files with no lines (default: false)
   skip_full: true    # Skip 100% covered files (default: false)

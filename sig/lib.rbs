@@ -3,7 +3,7 @@
 module MinitestPlus
   VERSION_NUMBER: String
 
-  class BetterCoverage < Minitest::Reporters::BaseReporter
+  class CoverageReporter < Minitest::Reporters::BaseReporter
     DEFAULT_MAX_COLS: Integer
     NAME_COL: Integer
     PCT_COLS: Integer

@@ -4,11 +4,11 @@ require_relative 'test_helper'
 
 class BetterCoverageTest < Minitest::Test # rubocop:disable Metrics/ClassLength
   def setup
-    @reporter = MinitestPlus::BetterCoverage.new({})
+    @reporter = MinitestPlus::CoverageReporter.new({})
   end
 
   def test_initialize_with_defaults
-    reporter = MinitestPlus::BetterCoverage.new({})
+    reporter = MinitestPlus::CoverageReporter.new({})
 
     assert_equal 80, reporter.instance_variable_get(:@max_cols)
     refute reporter.instance_variable_get(:@skip_empty)
@@ -16,7 +16,7 @@ class BetterCoverageTest < Minitest::Test # rubocop:disable Metrics/ClassLength
   end
 
   def test_initialize_with_options
-    reporter = MinitestPlus::BetterCoverage.new(max_cols: 120, skip_empty: true, skip_full: true)
+    reporter = MinitestPlus::CoverageReporter.new(max_cols: 120, skip_empty: true, skip_full: true)
 
     assert_equal 120, reporter.instance_variable_get(:@max_cols)
     assert reporter.instance_variable_get(:@skip_empty)
@@ -24,11 +24,11 @@ class BetterCoverageTest < Minitest::Test # rubocop:disable Metrics/ClassLength
   end
 
   def test_constants # rubocop:disable Minitest/MultipleAssertions
-    assert_equal 4, MinitestPlus::BetterCoverage::NAME_COL
-    assert_equal 7, MinitestPlus::BetterCoverage::PCT_COLS
-    assert_equal 17, MinitestPlus::BetterCoverage::MISSING_COL
-    assert_equal 1, MinitestPlus::BetterCoverage::TAB_SIZE
-    assert_equal ' | ', MinitestPlus::BetterCoverage::DELIM
+    assert_equal 4, MinitestPlus::CoverageReporter::NAME_COL
+    assert_equal 7, MinitestPlus::CoverageReporter::PCT_COLS
+    assert_equal 17, MinitestPlus::CoverageReporter::MISSING_COL
+    assert_equal 1, MinitestPlus::CoverageReporter::TAB_SIZE
+    assert_equal ' | ', MinitestPlus::CoverageReporter::DELIM
   end
 
   def test_fill_left_aligned
