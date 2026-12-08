@@ -11,6 +11,7 @@ module MinitestPlus
   class BetterJUnit < Minitest::Reporters::BaseReporter # rubocop:disable Metrics/ClassLength
     # Path of the XML report when no +:path+ option is given.
     DEFAULT_PATH = 'test/reports/junit.xml'
+    private_constant :DEFAULT_PATH
 
     # Creates a reporter that writes a JUnit XML report when the test run finishes.
     #

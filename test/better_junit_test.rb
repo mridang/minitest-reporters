@@ -74,7 +74,7 @@ class BetterJUnitTest < Minitest::Test
   end
 
   def test_default_path_constant
-    assert_equal 'test/reports/junit.xml', MinitestPlus::BetterJUnit::DEFAULT_PATH
+    assert_equal 'test/reports/junit.xml', MinitestPlus::BetterJUnit.const_get(:DEFAULT_PATH)
   end
 
   # rubocop:disable-next Metrics/AbcSize
