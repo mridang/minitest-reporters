@@ -30,7 +30,7 @@ module MinitestPlus
       @skip_full = options[:skip_full] || false
     end
 
-    # Prints the SimpleCov coverage table, if SimpleCov has recorded a result for this run.
+    # Prints the SimpleCov coverage table once the run ends, provided SimpleCov has recorded a result.
     def report
       super
       return unless defined?(SimpleCov)
