@@ -215,9 +215,8 @@ module MinitestPlus
 
     def fill(text, width, right: false, tabs: 0) # rubocop:disable Metrics/AbcSize, Metrics/MethodLength
       text = text.to_s
-      leading_spaces = tabs * TAB_SIZE
-      remaining = width - leading_spaces
-      leader = ' ' * leading_spaces
+      leader = indent(tabs)
+      remaining = width - leader.length
 
       return leader if remaining <= 0
 
@@ -230,6 +229,11 @@ module MinitestPlus
         text = text[-length..] || text
         leader + fill_str + text
       end
+    end
+
+    # Returns the leading spaces for a row nested +depth+ directory levels deep.
+    def indent(depth)
+      ' ' * (depth * TAB_SIZE)
     end
 
     def make_line(name_width, missing_width)

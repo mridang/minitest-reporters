@@ -31,6 +31,7 @@ module MinitestPlus
     def relative_path: (String filename) -> String
     def uncovered_lines: (SimpleCov::SourceFile file) -> String
     def fill: (untyped text, Integer width, ?right: bool, ?tabs: Integer) -> String
+    def indent: (Integer depth) -> String
     def make_line: (Integer name_width, Integer missing_width) -> String
     def table_header: (Integer name_width, Integer missing_width) -> String
     def colorize_by_coverage: (String text, (Integer | Float) pct) -> String
