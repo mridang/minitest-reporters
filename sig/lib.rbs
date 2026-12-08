@@ -15,7 +15,7 @@ module MinitestPlus
     @skip_empty: bool
     @skip_full: bool
 
-    def initialize: (?Hash[Symbol, untyped] options) -> void
+    def initialize: (Hash[Symbol, untyped] options) -> void
     def report: () -> void
 
     private

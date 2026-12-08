@@ -24,7 +24,7 @@ require 'minitest/reporters'
 require 'better_coverage'
 
 Minitest::Reporters.use! [
-  MinitestPlus::BetterCoverage.new
+  MinitestPlus::BetterCoverage.new({})
 ]
 ```
 

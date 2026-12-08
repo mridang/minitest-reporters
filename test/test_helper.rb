@@ -24,7 +24,7 @@ require_relative '../lib/better_coverage'
 require_relative '../lib/better_junit'
 
 Minitest::Reporters.use! [
-  MinitestPlus::BetterCoverage.new,
+  MinitestPlus::BetterCoverage.new({}),
   Minitest::Reporters::SpecReporter.new(color: true),
   MinitestPlus::BetterJUnit.new(path: 'build/reports/junit.xml')
 ]

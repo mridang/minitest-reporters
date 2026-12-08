@@ -4,11 +4,11 @@ require_relative 'test_helper'
 
 class BetterCoverageTest < Minitest::Test # rubocop:disable Metrics/ClassLength
   def setup
-    @reporter = MinitestPlus::BetterCoverage.new
+    @reporter = MinitestPlus::BetterCoverage.new({})
   end
 
   def test_initialize_with_defaults
-    reporter = MinitestPlus::BetterCoverage.new
+    reporter = MinitestPlus::BetterCoverage.new({})
 
     assert_equal 80, reporter.instance_variable_get(:@max_cols)
     refute reporter.instance_variable_get(:@skip_empty)

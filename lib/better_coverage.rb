@@ -23,7 +23,7 @@ module MinitestPlus
     # Creates a reporter that prints the coverage table once the test run finishes.
     #
     # Supported keys in +options+ are +:max_cols+ (default 80), +:skip_empty+ and +:skip_full+.
-    def initialize(options = {})
+    def initialize(options)
       super({})
       @max_cols = options[:max_cols] || DEFAULT_MAX_COLS
       @skip_empty = options[:skip_empty] || false
