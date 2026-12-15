@@ -35,13 +35,6 @@ jobs:
       - name: Install Dependencies
         run: bundle install
 
-      - name: Install Semantic Release
-        run: |
-          npm install --global semantic-release
-          npm install --global @semantic-release/git
-          npm install --global @semantic-release/exec
-          npm install --global semantic-release-rubygem
-
       - name: Run semantic-release
         uses: mridang/action-semantic-release@v2
         with:
