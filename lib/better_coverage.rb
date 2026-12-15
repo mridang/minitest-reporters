@@ -27,6 +27,25 @@ module MinitestPlus
       @skip_full = options[:skip_full] || false
     end
 
+    # Width of the table, in characters.
+    #
+    # @return [Integer] the width
+    attr_reader :max_cols
+
+    # Tells whether files without any lines are left out.
+    #
+    # @return [Boolean] +true+ when empty files are skipped
+    def skip_empty?
+      @skip_empty
+    end
+
+    # Tells whether fully covered files are left out.
+    #
+    # @return [Boolean] +true+ when full files are skipped
+    def skip_full?
+      @skip_full
+    end
+
     # Prints the SimpleCov coverage table, if SimpleCov has recorded a result for this run.
     def report
       super

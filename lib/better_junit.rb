@@ -23,6 +23,23 @@ module MinitestPlus
       @include_timestamp = options[:include_timestamp] || false
     end
 
+    # Path where the XML report is written.
+    #
+    # @return [String] the path
+    attr_reader :path
+
+    # Directory that report paths are made relative to.
+    #
+    # @return [String] the directory
+    attr_reader :base_path
+
+    # Tells whether the report carries a timestamp.
+    #
+    # @return [Boolean] +true+ when a timestamp is added
+    def include_timestamp?
+      @include_timestamp
+    end
+
     # Creates the report directory if needed and writes the JUnit XML report to the configured path.
     def report
       super
