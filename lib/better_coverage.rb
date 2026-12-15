@@ -20,7 +20,7 @@ module MinitestPlus
     # Creates a reporter that prints the coverage table once the test run finishes.
     #
     # Supported keys in +options+ are +:max_cols+ (default 80), +:skip_empty+ and +:skip_full+.
-    def initialize(options = {})
+    def initialize(options, theme)
       super({})
       @max_cols = options[:max_cols] || 80
       @skip_empty = options[:skip_empty] || false
@@ -28,7 +28,7 @@ module MinitestPlus
     end
 
     # Prints the SimpleCov coverage table, if SimpleCov has recorded a result for this run.
-    def report
+    def print_report
       super
       return unless defined?(SimpleCov)
 
