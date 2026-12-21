@@ -114,7 +114,7 @@ module SpikeApi
     end
 
     # Creates a widget.
-    def initialize(name); end
+    def initialize(name, size); end
 
     # Method that is removed.
     def remove_me; end
@@ -171,43 +171,43 @@ module SpikeApi
   # Class with positional parameter changes.
   class Positional
     # Gains a required parameter.
-    def add_required(a); end
+    def add_required(a, b); end
 
     # Loses a parameter.
-    def drop_param(a, b); end
+    def drop_param(a); end
 
     # Parameter is renamed.
-    def rename_param(first, second); end
+    def rename_param(one, two); end
 
     # Optional parameter becomes required.
-    def opt_to_req(a, b = 1); end
+    def opt_to_req(a, b); end
 
     # Required parameter becomes optional.
-    def req_to_opt(a, b); end
+    def req_to_opt(a, b = 1); end
 
     # Default value changes.
-    def default_changes(a = 1); end
+    def default_changes(a = 2); end
 
     # Parameters are swapped.
-    def swap(first, second); end
+    def swap(second, first); end
 
     # Positional parameter becomes a keyword.
-    def pos_to_kw(a, b); end
+    def pos_to_kw(a, b:); end
 
     # Keyword becomes a positional parameter.
-    def kw_to_pos(a, b:); end
+    def kw_to_pos(a, b); end
 
     # Splat is removed.
-    def splat_removed(a, *rest); end
+    def splat_removed(a); end
 
     # Method that is renamed with parameters.
-    def renamed_with_args(a, b); end
+    def renamed(a, b); end
 
     # Gains a required parameter in the middle.
-    def add_middle(a, c); end
+    def add_middle(a, b, c); end
 
     # Constructor-like factory that gains a parameter.
-    def self.build(a); end
+    def self.build(a, b); end
   end
 
   # Class with keyword parameter changes.
