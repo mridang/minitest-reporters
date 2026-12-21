@@ -213,37 +213,37 @@ module SpikeApi
   # Class with keyword parameter changes.
   class Keywords
     # Gains a required keyword.
-    def add_kw_required(a); end
+    def add_kw_required(a, need:); end
 
     # Loses a keyword.
-    def drop_kw(a, flag: true); end
+    def drop_kw(a); end
 
     # Keyword is renamed.
-    def rename_kw(a, old: 1); end
+    def rename_kw(a, fresh: 1); end
 
     # Optional keyword becomes required.
-    def kw_opt_to_req(a, flag: true); end
+    def kw_opt_to_req(a, flag:); end
 
     # Required keyword becomes optional.
-    def kw_req_to_opt(a, flag:); end
+    def kw_req_to_opt(a, flag: true); end
 
     # Keyword default changes.
-    def kw_default(a, flag: true); end
+    def kw_default(a, flag: false); end
 
     # Double splat is removed.
-    def dsplat_removed(a, **opts); end
+    def dsplat_removed(a); end
 
     # Block parameter is removed.
-    def block_removed(a, &blk); end
+    def block_removed(a); end
 
     # Block parameter is renamed.
-    def block_renamed(a, &blk); end
+    def block_renamed(a, &callback); end
 
     # Keyword splat is added where none was.
-    def dsplat_added(a, flag: true); end
+    def dsplat_added(a, flag: true, **opts); end
 
     # Second keyword removed.
-    def drop_second_kw(a, one: 1, two: 2); end
+    def drop_second_kw(a, one: 1); end
   end
 
   # Class that will gain optional things.
