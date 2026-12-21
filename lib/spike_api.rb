@@ -4,24 +4,10 @@
 module SpikeApi
   # Constant that stays.
   STAYS = 1
-  # Constant that is removed.
-  REMOVED_CONST = 2
   # Constant whose value changes.
   CHANGED_CONST = 'one'
   # Constant that is made private.
   HIDDEN_CONST = 3
-
-  # Module that is removed.
-  module RemovedModule
-    # Method of the removed module.
-    def self.helper; end
-  end
-
-  # Class that is removed.
-  class RemovedClass
-    # Method of the removed class.
-    def run; end
-  end
 
   # Mixin with methods.
   module Greeter
@@ -72,7 +58,7 @@ module SpikeApi
   end
 
   # Class whose superclass changes.
-  class Dog < Animal
+  class Dog < Plant
     # Barks.
     def bark; end
   end
@@ -130,9 +116,11 @@ module SpikeApi
 
     # Method that becomes private.
     def make_private; end
+    private :make_private
 
     # Method that becomes protected.
     def make_protected; end
+    protected :make_protected
 
     # Instance method that becomes a class method.
     def to_class; end
@@ -171,16 +159,16 @@ module SpikeApi
   # Class with positional parameter changes.
   class Positional
     # Gains a required parameter.
-    def add_required(a); end
+    def add_required(a, b); end
 
     # Loses a parameter.
-    def drop_param(a, b); end
+    def drop_param(a); end
 
     # Parameter is renamed.
-    def rename_param(first, second); end
+    def rename_param(one, two); end
 
     # Optional parameter becomes required.
-    def opt_to_req(a, b = 1); end
+    def opt_to_req(a, b); end
 
     # Required parameter becomes optional.
     def req_to_opt(a, b); end
@@ -213,13 +201,13 @@ module SpikeApi
   # Class with keyword parameter changes.
   class Keywords
     # Gains a required keyword.
-    def add_kw_required(a); end
+    def add_kw_required(a, need:); end
 
     # Loses a keyword.
-    def drop_kw(a, flag: true); end
+    def drop_kw(a); end
 
     # Keyword is renamed.
-    def rename_kw(a, old: 1); end
+    def rename_kw(a, fresh: 1); end
 
     # Optional keyword becomes required.
     def kw_opt_to_req(a, flag: true); end
@@ -249,19 +237,19 @@ module SpikeApi
   # Class that will gain optional things.
   class Additive
     # Gains an optional parameter.
-    def gain_optional(a); end
+    def gain_optional(a, b = 1); end
 
     # Gains an optional keyword.
-    def gain_kw(a); end
+    def gain_kw(a, flag: true); end
 
     # Gains a splat.
-    def gain_splat(a); end
+    def gain_splat(a, *rest); end
 
     # Gains a double splat.
-    def gain_dsplat(a); end
+    def gain_dsplat(a, **opts); end
 
     # Gains a block parameter.
-    def gain_block(a); end
+    def gain_block(a, &blk); end
 
     # Required parameter becomes optional.
     def relax(a, b); end
