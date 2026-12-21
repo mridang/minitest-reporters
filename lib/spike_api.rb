@@ -7,7 +7,7 @@ module SpikeApi
   # Constant that is removed.
   REMOVED_CONST = 2
   # Constant whose value changes.
-  CHANGED_CONST = 'one'
+  CHANGED_CONST = 'two'
   # Constant that is made private.
   HIDDEN_CONST = 3
 
@@ -72,7 +72,7 @@ module SpikeApi
   end
 
   # Class whose superclass changes.
-  class Dog < Animal
+  class Dog < Plant
     # Barks.
     def bark; end
   end
@@ -80,15 +80,13 @@ module SpikeApi
   # Class that includes and extends mixins.
   class Widget
     include Greeter
-    include Walker
-    extend ClassTools
 
     # Constant that stays.
     LIMIT = 10
     # Constant that is removed.
     OLD_LIMIT = 5
     # Constant whose value changes.
-    MODE = :fast
+    MODE = :slow
 
     # Reader that is removed.
     attr_reader :reader_gone
@@ -280,37 +278,36 @@ module SpikeApi
   Point = Struct.new(:x, :y)
 
   # Class that is a module later.
-  class WillBeModule
+  module WillBeModule
     # Method.
     def m; end
   end
 
   # Module that is a class later.
-  module WillBeClass
+  class WillBeClass
     # Method.
     def self.m; end
   end
 
   # Module that includes another module.
   module Composed
-    include Greeter
     # Method.
     def composed; end
   end
 
   # Namespace whose class moves.
   module OldHome
-    # Class that moves to another namespace.
-    class Mover
-      # Method.
-      def go; end
-    end
   end
 
   # Namespace that receives the class.
   module NewHome
     # Placeholder constant.
     PLACE = 1
+    # Class that moved here.
+    class Mover
+      # Method.
+      def go; end
+    end
   end
 
   # Class with private constant.
