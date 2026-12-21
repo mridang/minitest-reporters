@@ -4,6 +4,8 @@
 module SpikeApi
   # Constant that stays.
   STAYS = 1
+  # New constant.
+  NEW_CONST = 5
   # Constant that is removed.
   REMOVED_CONST = 2
   # Constant whose value changes.
@@ -27,6 +29,9 @@ module SpikeApi
   module Greeter
     # Greets that stays.
     def hello; end
+
+    # New mixin method.
+    def hi; end
 
     # Mixin method that is removed.
     def goodbye; end
@@ -61,7 +66,7 @@ module SpikeApi
     # Method that lives in the superclass.
     def breathe; end
 
-    # Method that will move to the superclass.
+    # Method that will move to the superclass (now moved).
     def eat; end
   end
 
@@ -69,6 +74,18 @@ module SpikeApi
   class Plant
     # Grows.
     def grow; end
+  end
+
+  # New class.
+  class Brand
+    # New method.
+    def fresh; end
+  end
+
+  # New module.
+  module Fresh
+    # New method.
+    def fresh; end
   end
 
   # Class whose superclass changes.
@@ -100,6 +117,8 @@ module SpikeApi
     attr_accessor :loses_writer
     # Accessor that stays.
     attr_accessor :kept
+    # New accessor.
+    attr_accessor :fresh
 
     # Nested class that is removed.
     class Inner
@@ -145,6 +164,7 @@ module SpikeApi
 
     # Method that is renamed.
     def old_name; end
+    alias new_name old_name
 
     # Method with an alias that is removed.
     def real; end
@@ -166,6 +186,7 @@ module SpikeApi
 
     # Method that is made protected later.
     def stays_public; end
+    public :stays_public
   end
 
   # Class with positional parameter changes.
@@ -249,30 +270,32 @@ module SpikeApi
   # Class that will gain optional things.
   class Additive
     # Gains an optional parameter.
-    def gain_optional(a); end
+    def gain_optional(a, b = 1); end
 
     # Gains an optional keyword.
-    def gain_kw(a); end
+    def gain_kw(a, flag: true); end
 
     # Gains a splat.
-    def gain_splat(a); end
+    def gain_splat(a, *rest); end
 
     # Gains a double splat.
-    def gain_dsplat(a); end
+    def gain_dsplat(a, **opts); end
 
     # Gains a block parameter.
-    def gain_block(a); end
+    def gain_block(a, &blk); end
 
     # Required parameter becomes optional.
-    def relax(a, b); end
+    def relax(a, b = 1); end
 
     # Method that becomes public.
     def reveal; end
 
-    # Documentation changes only.
+    # Documentation was rewritten and is now longer.
     def doc_only; end
 
     # Method that is deprecated later.
+    #
+    # Deprecated: use something else.
     def deprecate_me; end
   end
 
