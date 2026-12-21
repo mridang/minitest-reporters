@@ -26,7 +26,10 @@ module SpikeApi
   # Mixin with methods.
   module Greeter
     # Greets that stays.
-    def hello; end
+    def self.hello; end
+
+    # Method that moved here.
+    def to_mixin; end
 
     # Mixin method that is removed.
     def goodbye; end
@@ -58,17 +61,21 @@ module SpikeApi
 
   # Base class of the hierarchy.
   class Animal
+    include Eater
     # Method that lives in the superclass.
     def breathe; end
-
-    # Method that will move to the superclass.
-    def eat; end
   end
 
   # Other base class.
-  class Plant
+  class Flora
     # Grows.
     def grow; end
+  end
+
+  # Mixin that now provides eat.
+  module Eater
+    # Eats.
+    def eat; end
   end
 
   # Class whose superclass changes.
@@ -126,7 +133,7 @@ module SpikeApi
     def <=>(other); end
 
     # Element reader that is removed.
-    def [](index); end
+    def [](index, other); end
 
     # Method that becomes private.
     def make_private; end
@@ -150,11 +157,8 @@ module SpikeApi
     def real; end
     alias old_alias real
 
-    # Method that moves to the included mixin.
-    def to_mixin; end
-
-    # Method that loses its writer-like setter.
-    def value=(val); end
+    # Writer defined by attribute instead.
+    attr_writer :value
 
     class << self
       # Singleton method that is removed.
@@ -165,7 +169,7 @@ module SpikeApi
     end
 
     # Method that is made protected later.
-    def stays_public; end
+    def self.stays_public; end
   end
 
   # Class with positional parameter changes.
@@ -225,7 +229,7 @@ module SpikeApi
     def kw_opt_to_req(a, flag: true); end
 
     # Required keyword becomes optional.
-    def kw_req_to_opt(a, flag:); end
+    def kw_req_to_opt(a, **opts); end
 
     # Keyword default changes.
     def kw_default(a, flag: true); end
@@ -249,7 +253,7 @@ module SpikeApi
   # Class that will gain optional things.
   class Additive
     # Gains an optional parameter.
-    def gain_optional(a); end
+    def gain_optional(*args); end
 
     # Gains an optional keyword.
     def gain_kw(a); end
@@ -264,7 +268,7 @@ module SpikeApi
     def gain_block(a); end
 
     # Required parameter becomes optional.
-    def relax(a, b); end
+    def relax(a, b = nil, **opts); end
 
     # Method that becomes public.
     def reveal; end
@@ -277,7 +281,10 @@ module SpikeApi
   end
 
   # Struct whose members change.
-  Point = Struct.new(:x, :y)
+  class Point
+    # X.
+    attr_accessor :x
+  end
 
   # Class that is a module later.
   class WillBeModule
