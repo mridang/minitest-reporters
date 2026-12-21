@@ -10,6 +10,7 @@ module SpikeApi
   CHANGED_CONST = 'one'
   # Constant that is made private.
   HIDDEN_CONST = 3
+  private_constant :HIDDEN_CONST
 
   # Module that is removed.
   module RemovedModule
@@ -53,7 +54,7 @@ module SpikeApi
     def self.drop; end
 
     # Module function that becomes an instance method.
-    def self.flip; end
+    def flip; end
   end
 
   # Base class of the hierarchy.
@@ -130,18 +131,21 @@ module SpikeApi
 
     # Method that becomes private.
     def make_private; end
+    private :make_private
 
     # Method that becomes protected.
     def make_protected; end
+    protected :make_protected
 
     # Instance method that becomes a class method.
-    def to_class; end
+    def self.to_class; end
 
     # Class method that becomes an instance method.
-    def self.to_instance; end
+    def to_instance; end
 
     # Class method that becomes private.
     def self.hide_class; end
+    private_class_method :hide_class
 
     # Method that is renamed.
     def old_name; end
@@ -166,6 +170,7 @@ module SpikeApi
 
     # Method that is made protected later.
     def stays_public; end
+    protected :stays_public
   end
 
   # Class with positional parameter changes.
@@ -317,6 +322,7 @@ module SpikeApi
   class Secret
     # Constant that becomes private.
     CODE = 42
+    private_constant :CODE
     # Constant that stays public.
     OPEN = 1
   end
