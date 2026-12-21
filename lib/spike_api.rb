@@ -4,32 +4,16 @@
 module SpikeApi
   # Constant that stays.
   STAYS = 1
-  # Constant that is removed.
-  REMOVED_CONST = 2
   # Constant whose value changes.
   CHANGED_CONST = 'one'
   # Constant that is made private.
   HIDDEN_CONST = 3
-
-  # Module that is removed.
-  module RemovedModule
-    # Method of the removed module.
-    def self.helper; end
-  end
-
-  # Class that is removed.
-  class RemovedClass
-    # Method of the removed class.
-    def run; end
-  end
 
   # Mixin with methods.
   module Greeter
     # Greets that stays.
     def hello; end
 
-    # Mixin method that is removed.
-    def goodbye; end
   end
 
   # Second mixin.
@@ -48,9 +32,6 @@ module SpikeApi
   module Tools
     # Module function that stays.
     def self.keep; end
-
-    # Module function that is removed.
-    def self.drop; end
 
     # Module function that becomes an instance method.
     def self.flip; end
@@ -85,27 +66,13 @@ module SpikeApi
 
     # Constant that stays.
     LIMIT = 10
-    # Constant that is removed.
-    OLD_LIMIT = 5
     # Constant whose value changes.
     MODE = :fast
 
-    # Reader that is removed.
-    attr_reader :reader_gone
-    # Writer that is removed.
-    attr_writer :writer_gone
-    # Accessor that is removed.
-    attr_accessor :accessor_gone
     # Accessor that loses its writer.
     attr_accessor :loses_writer
     # Accessor that stays.
     attr_accessor :kept
-
-    # Nested class that is removed.
-    class Inner
-      # Method of the nested class.
-      def inside; end
-    end
 
     # Nested class that stays.
     class Stays
@@ -115,18 +82,6 @@ module SpikeApi
 
     # Creates a widget.
     def initialize(name); end
-
-    # Method that is removed.
-    def remove_me; end
-
-    # Class method that is removed.
-    def self.remove_class_method; end
-
-    # Comparison operator that is removed.
-    def <=>(other); end
-
-    # Element reader that is removed.
-    def [](index); end
 
     # Method that becomes private.
     def make_private; end
@@ -157,9 +112,6 @@ module SpikeApi
     def value=(val); end
 
     class << self
-      # Singleton method that is removed.
-      def singleton_gone; end
-
       # Singleton method that stays.
       def singleton_kept; end
     end
