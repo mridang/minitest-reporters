@@ -71,12 +71,6 @@ module SpikeApi
     def grow; end
   end
 
-  # Class whose superclass changes.
-  class Dog < Animal
-    # Barks.
-    def bark; end
-  end
-
   # Class that includes and extends mixins.
   class Widget
     include Greeter
@@ -97,7 +91,7 @@ module SpikeApi
     # Accessor that is removed.
     attr_accessor :accessor_gone
     # Accessor that loses its writer.
-    attr_accessor :loses_writer
+    attr_reader :loses_writer
     # Accessor that stays.
     attr_accessor :kept
 
@@ -109,8 +103,8 @@ module SpikeApi
 
     # Nested class that stays.
     class Stays
-      # Method that is removed from the nested class.
-      def gone; end
+      # Other.
+      def other; end
     end
 
     # Creates a widget.
@@ -144,17 +138,13 @@ module SpikeApi
     def self.hide_class; end
 
     # Method that is renamed.
-    def old_name; end
+    def new_name; end
 
     # Method with an alias that is removed.
     def real; end
-    alias old_alias real
 
     # Method that moves to the included mixin.
     def to_mixin; end
-
-    # Method that loses its writer-like setter.
-    def value=(val); end
 
     class << self
       # Singleton method that is removed.
@@ -277,7 +267,7 @@ module SpikeApi
   end
 
   # Struct whose members change.
-  Point = Struct.new(:x, :y)
+  Point = Struct.new(:x)
 
   # Class that is a module later.
   class WillBeModule
@@ -289,13 +279,6 @@ module SpikeApi
   module WillBeClass
     # Method.
     def self.m; end
-  end
-
-  # Module that includes another module.
-  module Composed
-    include Greeter
-    # Method.
-    def composed; end
   end
 
   # Namespace whose class moves.
@@ -317,7 +300,5 @@ module SpikeApi
   class Secret
     # Constant that becomes private.
     CODE = 42
-    # Constant that stays public.
-    OPEN = 1
   end
 end
