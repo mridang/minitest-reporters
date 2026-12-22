@@ -12,6 +12,9 @@ module SpikeApi2
   class OldParent
     # Parent method.
     def parent_m; end
+
+    # Moves.
+    def moves; end
   end
 
   # New parent.
@@ -24,17 +27,20 @@ module SpikeApi2
   class N01
     # One.
     def one; end
+
+    # Two.
+    def two; end
   end
 
   # Class method kw add.
   class N02
     # Run.
-    def self.run(a); end
+    def self.run(a, x: 1); end
   end
 
   # Doc only.
   class N03
-    # Old doc.
+    # New doc that is longer.
     def run; end
   end
 
@@ -42,13 +48,16 @@ module SpikeApi2
   module N04
     # Stays.
     KEEP = 1
+    # Added.
+    ADDED = 2
   end
 
   # Body change.
   class N05
     # Run.
     def run
-      1
+      v = 1
+      v + 1
     end
   end
 
@@ -60,39 +69,43 @@ module SpikeApi2
     private
 
     # Hidden.
-    def secret; end
+    def hidden; end
   end
 
   # Private to public.
   class N07
     # Run.
     def run; end
-    private :run
+    public :run
   end
 
   # Alias add.
   class N08
     # Run.
     def run; end
+    alias go run
   end
 
   # Reader add.
   class N09
+    # Added.
+    attr_reader :extra
     # Own.
     def own; end
   end
 
   # Reorder.
   class N10
-    # First.
-    def first; end
-
     # Second.
     def second; end
+
+    # First.
+    def first; end
   end
 
   # Include add.
   class N11
+    include Helper
     # Own.
     def own; end
   end
@@ -100,47 +113,64 @@ module SpikeApi2
   # Ctor optional add.
   class N12
     # Init.
-    def initialize(a); end
+    def initialize(a, b = 1); end
   end
 
   # Block add.
   class N13
     # Run.
-    def run(a); end
+    def run(a, &blk); end
   end
 
   # Splat add class method.
   class N14
     # Run.
-    def self.run(a); end
+    def self.run(a, *rest); end
   end
 
   # Block rename.
   class N15
     # Run.
-    def run(&blk); end
+    def run(&callback); end
   end
 
   # Nested add.
   class N16
+    # Nested.
+    class Inner
+      # Run.
+      def run; end
+    end
+
     # Own.
     def own; end
   end
 
   # Singleton add.
   class N17
+    class << self
+      # Built.
+      def built; end
+    end
+
     # Own.
     def own; end
   end
 
   # Predicate add.
   class N18
+    # Ready.
+    def ready?; end
+
     # Own.
     def own; end
   end
 
   # Operator add.
   class N19
+    # Compare.
+    def <=>(other); end
+
     # Own.
     def own; end
   end
@@ -148,7 +178,7 @@ module SpikeApi2
   # Positional rename class method.
   class N20
     # Run.
-    def self.run(first, second); end
+    def self.run(one, two); end
   end
 
   # Nested constant add.
@@ -157,11 +187,13 @@ module SpikeApi2
     module Inner
       # Kept.
       KEPT = 1
+      # Added.
+      EXTRA = 2
     end
   end
 
   # Subclass add parent.
-  class N22
+  class N22 < Object
     # Own.
     def own; end
   end
@@ -170,31 +202,34 @@ module SpikeApi2
   class N23
     # Own.
     def own; end
+
+    protected
+
+    # Guarded.
+    def guarded; end
   end
 
   # Move to parent.
   class N24 < OldParent
-    # Moves.
-    def moves; end
   end
 
   # Constant doc.
   module N25
-    # Old.
+    # New doc.
     VALUE = 1
   end
 
   # Ctor keyword add.
   class N26
     # Init.
-    def initialize(a:); end
+    def initialize(a:, b: 2); end
   end
 
   # Lambda body.
   class N27
     # Callable.
     def call(x)
-      x
+      x.to_s
     end
   end
 
