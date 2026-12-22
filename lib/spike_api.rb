@@ -53,7 +53,7 @@ module SpikeApi
   # Opt positional add.
   class AddOptPos
     # Run.
-    def run(a); end
+    def run(a, b = 1); end
   end
 
   # Opt keyword add.
@@ -83,7 +83,7 @@ module SpikeApi
   # Required to optional.
   class ReqToOpt
     # Run.
-    def run(a, b); end
+    def run(a, b = 1); end
   end
 
   # Doc change.
@@ -115,12 +115,13 @@ module SpikeApi
   class MvParent
     # Other.
     def other; end
+
+    # Moves up.
+    def moves; end
   end
 
   # Move up child.
   class MvChild < MvParent
-    # Moves up.
-    def moves; end
   end
 
   # Move to mixin.
@@ -197,7 +198,7 @@ module SpikeApi
   # Gain optional.
   class GainOptional
     # Run.
-    def run(a); end
+    def run(*args); end
   end
 
   # Keyword required to opts.
@@ -209,7 +210,7 @@ module SpikeApi
   # Relax.
   class Relax
     # Run.
-    def run(a, b); end
+    def run(a, b = nil, **opts); end
   end
 
   # Private add.
@@ -293,7 +294,7 @@ module SpikeApi
   # Default value.
   class DefaultValue
     # Run.
-    def run(a = 1); end
+    def run(a = 2); end
   end
 
   # Constant value.
@@ -310,8 +311,6 @@ module SpikeApi
 
   # Includes and extends.
   class IncExt
-    include Walker
-    extend ClassTools
     # Own.
     def own; end
   end
@@ -332,7 +331,7 @@ module SpikeApi
   # Positional to keyword.
   class PosToKw
     # Run.
-    def run(a, b); end
+    def run(a, b:); end
   end
 
   # Keyword to positional.
@@ -350,7 +349,7 @@ module SpikeApi
   # Accessor to writer.
   class AccToWriter
     # Value.
-    attr_accessor :value
+    attr_writer :value
   end
 
   # Protected to private.
@@ -379,7 +378,7 @@ module SpikeApi
   # Constructor optional.
   class CtorOptRemoved
     # Creates.
-    def initialize(a, b = 1); end
+    def initialize(a); end
   end
 
   # Splat to named.
@@ -432,7 +431,7 @@ module SpikeApi
   # Private def.
   class PrivateDef
     # Run.
-    def run; end
+    private def run; end
   end
 
   # Private new.
