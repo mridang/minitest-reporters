@@ -36,65 +36,86 @@ module SpikeApi
   class AddMethod
     # One.
     def one; end
+
+    # Two.
+    def two; end
+  end
+
+  # Added class.
+  class AddedClass
+    # Runs.
+    def run; end
+  end
+
+  # Added module.
+  module AddedModule
+    # Runs.
+    def run; end
   end
 
   # Constant host.
   module ConstHost
     # Stays.
     STAYS = 1
+    # Added.
+    ADDED = 2
   end
 
   # Accessor add.
   class AddAccessor
     # Kept.
     attr_accessor :kept
+    # Added.
+    attr_accessor :fresh
   end
 
   # Opt positional add.
   class AddOptPos
     # Run.
-    def run(a); end
+    def run(a, b = 1); end
   end
 
   # Opt keyword add.
   class AddOptKw
     # Run.
-    def run(a); end
+    def run(a, flag: true); end
   end
 
   # Splat add.
   class AddSplat
     # Run.
-    def run(a); end
+    def run(a, *rest); end
   end
 
   # Double splat add.
   class AddDsplat
     # Run.
-    def run(a); end
+    def run(a, **opts); end
   end
 
   # Block add.
   class AddBlock
     # Run.
-    def run(a); end
+    def run(a, &blk); end
   end
 
   # Required to optional.
   class ReqToOpt
     # Run.
-    def run(a, b); end
+    def run(a, b = 1); end
   end
 
-  # Doc change.
+  # Doc change that is longer now.
   class DocOnly
-    # Old doc.
+    # New doc that explains the method in more words.
     def run; end
   end
 
   # Deprecate.
   class Deprecate
     # Run.
+    #
+    # Deprecated: use something else.
     def run; end
   end
 
@@ -102,61 +123,65 @@ module SpikeApi
   class AliasAdd
     # Run.
     def run; end
+    alias go run
   end
 
   # Private to public.
   class PrivToPub
     # Run.
     def run; end
-    private :run
   end
 
   # Move up parent.
   class MvParent
     # Other.
     def other; end
+
+    # Moves up.
+    def moves; end
   end
 
   # Move up child.
   class MvChild < MvParent
-    # Moves up.
-    def moves; end
   end
 
   # Move to mixin.
   module MvMixin
     # Other.
     def other; end
+
+    # Moves.
+    def moves; end
   end
 
   # Move to mixin host.
   class MvHost
     include MvMixin
-    # Moves.
-    def moves; end
   end
 
   # Redeclare.
   class Redeclare
     # Run.
     def run; end
+    public :run
   end
 
   # Body change.
   class BodyChange
     # Run.
     def run
-      1
+      value = 1
+      value + 1
     end
   end
 
   # Reorder.
   class Reorder
-    # First.
-    def first; end
-
     # Second.
     def second; end
+
+    # First.
+    def first; end
   end
 
   # Private rename.
@@ -167,13 +192,13 @@ module SpikeApi
     private
 
     # Hidden.
-    def secret; end
+    def hidden; end
   end
 
   # Positional rename.
   class PosRename
     # Run.
-    def run(first, second); end
+    def run(one, two); end
   end
 
   # Block rename.
