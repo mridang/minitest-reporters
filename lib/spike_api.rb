@@ -350,7 +350,7 @@ module SpikeApi
   # Accessor to writer.
   class AccToWriter
     # Value.
-    attr_accessor :value
+    attr_writer :value
   end
 
   # Protected to private.
@@ -358,7 +358,7 @@ module SpikeApi
     # Own.
     def own; end
 
-    protected
+    private
 
     # Guarded.
     def guarded; end
@@ -366,12 +366,12 @@ module SpikeApi
 
   # Class method rename.
   class ClassMethodRename
-    # Old.
-    def self.old; end
+    # Fresh.
+    def self.fresh; end
   end
 
   # Cat.
-  class Cat < Animal
+  class Cat
     # Meows.
     def meow; end
   end
@@ -379,84 +379,81 @@ module SpikeApi
   # Constructor optional.
   class CtorOptRemoved
     # Creates.
-    def initialize(a, b = 1); end
+    def initialize(a); end
   end
 
   # Splat to named.
   class SplatToNamed
     # Create.
-    def self.create(*args); end
+    def self.create(a); end
   end
 
   # Optional removed.
   class OptParamRemoved
     # Run.
-    def run(a, b = 1, c = 2); end
+    def run(a, b = 1); end
   end
 
   # Keyword rename on class method.
   class KwRenameClass
     # Build.
-    def self.build(a, mode: 1); end
+    def self.build(a, style: 1); end
   end
 
   # Multi attr.
   class MultiAttrDrop
     # Attributes.
-    attr_accessor :a, :b
+    attr_accessor :a
   end
 
   # Predicate rename.
   class PredicateRename
     # Ready.
-    def ready?; end
+    def ready; end
   end
 
   # Constant rename.
   module ConstRename
-    # Old.
-    FOO = 1
+    # New.
+    FOO_NEW = 1
   end
 
   # Singleton attr.
   class SingletonAttr
     class << self
-      # Config.
-      attr_reader :cfg
     end
   end
 
   # Struct reorder.
-  StructReorder = Struct.new(:x, :y)
+  StructReorder = Struct.new(:y, :x)
 
   # Private def.
   class PrivateDef
     # Run.
-    def run; end
+    private def run; end
   end
 
   # Private new.
   class PrivateNew
+    private_class_method :new
     # Run.
     def run; end
   end
 
   # Operator removed.
   class OpRemoved
-    # Equality.
-    def ==(other); end
+    # Other.
+    def other; end
   end
 
   # Operator param.
   class OpParam
     # Plus.
-    def +(other); end
+    def +(other, extra); end
   end
 
   # Module function removed.
   module ModFnRemoved
-    module_function
-
     # Helper.
     def helper; end
   end
@@ -465,8 +462,6 @@ module SpikeApi
   module NestedConstHost
     # Inner module.
     module Inner
-      # Gone later.
-      GONE = 1
       # Stays.
       KEPT = 2
     end
@@ -474,33 +469,30 @@ module SpikeApi
 
   # Comparable removed.
   class ComparableRemoved
-    include Comparable
     # Compare.
     def <=>(other); end
   end
 
   # Attr rename.
   class AttrRename
-    # Old.
-    attr_reader :old
+    # Fresh.
+    attr_reader :fresh
   end
 
   # Kw required add on class method.
   class KwReqClass
     # Build.
-    def self.build(a); end
+    def self.build(a, need:); end
   end
 
   # Class to module.
-  class ToModule
+  module ToModule
     # Run.
     def run; end
   end
 
   # Const in class removed.
   class ConstGone
-    # Gone.
-    LIMIT = 5
     # Own.
     def own; end
   end
