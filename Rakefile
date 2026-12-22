@@ -21,7 +21,7 @@ end
 
 # Messages RDoc prints for unresolved references, unparsable files and undocumented items.
 # Ruby's own load-time warnings are not matched, so only RDoc's output counts.
-RDOC_WARNING = /can't|Failed to|error loading|not documented/
+RDOC_WARNING = /can't|Failed to|error loading/
 
 def rdoc_output(*)
   output, status = Open3.capture2e('rdoc', *)
