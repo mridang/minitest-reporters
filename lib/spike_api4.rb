@@ -265,7 +265,7 @@ module Spike4
   # Class whose class method becomes an instance method.
   class ClassToInstance
     # Builds it.
-    def self.build(a); end
+    def build(a); end
   end
 
 
@@ -273,11 +273,12 @@ module Spike4
   class ClassMethodPrivate
     # Makes one.
     def self.make; end
+    private_class_method :make
   end
 
 
   # Struct that loses a member.
-  Pair = Struct.new(:left, :right)
+  Pair = Struct.new(:left)
 
 
   # Unrelated parent.
@@ -293,7 +294,7 @@ module Spike4
   end
 
   # Class whose superclass changes.
-  class ChangesSuper < OriginalParent
+  class ChangesSuper < OtherParent
     # Stays.
     def stays; end
   end
@@ -303,17 +304,17 @@ module Spike4
   class Outer
     # Stays.
     def stays; end
+  end
 
-    # Nested class.
-    class Inner
-      # Runs.
-      def run; end
-    end
+  # Nested class moved out.
+  class Inner
+    # Runs.
+    def run; end
   end
 
 
   # Module that becomes a class.
-  module ModuleToClass
+  class ModuleToClass
     # Stays.
     def stays; end
   end
@@ -322,6 +323,6 @@ module Spike4
   # Class whose constructor loses an optional parameter.
   class InitLoses
     # Builds it.
-    def initialize(a, b = nil); end
+    def initialize(a); end
   end
 end
