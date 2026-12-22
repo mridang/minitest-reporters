@@ -20,55 +20,54 @@ module SpikeV25
   end
 
   # A service.
-  class Svc < Parent
-    include Helper
-
+  class Svc
+    
 
   # Renamed. Uses +a+ +b+ +c+ +alpha+ +beta+ +rest+ +block+ +a:+ +c:+ +alpha:+ +beta:+.
-  def old_m
+  def new_m
     nil
   end
   # Positional added. Uses +a+ +b+ +c+ +alpha+ +beta+ +rest+ +block+ +a:+ +c:+ +alpha:+ +beta:+.
-  def pos_add(a)
+  def pos_add(a, b)
     nil
   end
   # Positional removed. Uses +a+ +b+ +c+ +alpha+ +beta+ +rest+ +block+ +a:+ +c:+ +alpha:+ +beta:+.
-  def pos_rm(a, b)
+  def pos_rm(a)
     nil
   end
   # Optional added. Uses +a+ +b+ +c+ +alpha+ +beta+ +rest+ +block+ +a:+ +c:+ +alpha:+ +beta:+.
-  def opt_add(a)
+  def opt_add(a, b = 1)
     nil
   end
   # Keyword renamed. Uses +a+ +b+ +c+ +alpha+ +beta+ +rest+ +block+ +a:+ +c:+ +alpha:+ +beta:+.
-  def kw_ren(alpha:)
+  def kw_ren(beta:)
     nil
   end
   # Keyword required added. Uses +a+ +b+ +c+ +alpha+ +beta+ +rest+ +block+ +a:+ +c:+ +alpha:+ +beta:+.
-  def kw_add(a:)
+  def kw_add(a:, c:)
     nil
   end
   # Keyword to positional. Uses +a+ +b+ +c+ +alpha+ +beta+ +rest+ +block+ +a:+ +c:+ +alpha:+ +beta:+.
-  def kw_pos(a:)
+  def kw_pos(a)
     nil
   end
   # Default changed. Uses +a+ +b+ +c+ +alpha+ +beta+ +rest+ +block+ +a:+ +c:+ +alpha:+ +beta:+.
-  def def_chg(a = 1)
+  def def_chg(a = 2)
     nil
   end
   # Splat added. Uses +a+ +b+ +c+ +alpha+ +beta+ +rest+ +block+ +a:+ +c:+ +alpha:+ +beta:+.
-  def splat(a)
+  def splat(a, *rest)
     nil
   end
   # Block added. Uses +a+ +b+ +c+ +alpha+ +beta+ +rest+ +block+ +a:+ +c:+ +alpha:+ +beta:+.
-  def blk(a)
+  def blk(a, &block)
     nil
   end
-  # Original. Uses +a+ +b+ +c+ +alpha+ +beta+ +rest+ +block+ +a:+ +c:+ +alpha:+ +beta:+.
+  # A much longer description of it. Uses +a+ +b+ +c+ +alpha+ +beta+ +rest+ +block+ +a:+ +c:+ +alpha:+ +beta:+.
   def doc_only
     nil
   end
-  # Deprecated. Uses +a+ +b+ +c+ +alpha+ +beta+ +rest+ +block+ +a:+ +c:+ +alpha:+ +beta:+.
+  # Deprecated. Deprecated: use other. Uses +a+ +b+ +c+ +alpha+ +beta+ +rest+ +block+ +a:+ +c:+ +alpha:+ +beta:+.
   def dep
     nil
   end
@@ -76,26 +75,28 @@ module SpikeV25
   def al
     nil
   end
+  alias_method :al2, :al
 
   # Reader.
-  attr_accessor :acc
+  attr_reader :acc
   # Reader to accessor reverse.
-  attr_reader :acc2
+  attr_accessor :acc2
 
   # Visibility.
   def vis
     nil
   end
-  
+  private :vis
+
 
   # Constant.
-  LIMIT = 10
+  LIMIT = 20
   # Constant removed.
-  GONE = 1
+  KEPT = 1
   end
 
   # A module becomes a class.
-  module Kind
+  class Kind
     # Does.
     def self.go
       nil
@@ -105,7 +106,7 @@ module SpikeV25
   # Class methods.
   class Cm
     # Class method.
-    def self.make
+    def make
       nil
     end
   end
@@ -113,16 +114,10 @@ module SpikeV25
   # Initialize.
   class Init
     # Creates it. Uses +a+ +b+.
-    def initialize(a)
+    def initialize(a, b)
       @a = a
     end
   end
 
   # Removed class.
-  class Gone
-    # Does.
-    def x
-      nil
-    end
-  end
 end
