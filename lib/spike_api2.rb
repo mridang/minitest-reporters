@@ -203,26 +203,10 @@ module SpikeApi2
     # Keep.
     def keep; end
 
-    # Gone.
-    def gone; end
-  end
-
-  # Remove class.
-  class B02
-    # Run.
-    def run; end
-  end
-
-  # Remove module.
-  module B03
-    # Run.
-    def run; end
   end
 
   # Remove constant.
   module B04
-    # Gone.
-    GONE = 1
     # Kept.
     KEPT = 2
   end
@@ -230,134 +214,116 @@ module SpikeApi2
   # Rename method.
   class B05
     # Old.
-    def old_name; end
+    def new_name; end
   end
 
   # Remove accessor.
   class B06
-    # Gone.
-    attr_accessor :gone
   end
 
   # Accessor to reader.
   class B07
     # Value.
-    attr_accessor :value
+    attr_reader :value
   end
 
   # Required param added.
   class B08
     # Run.
-    def run(a); end
+    def run(a, b); end
   end
 
   # Optional removed.
   class B09
     # Run.
-    def run(a, b = 1); end
+    def run(a); end
   end
 
   # Keyword removed.
   class B10
     # Run.
-    def run(a, flag: true); end
+    def run(a); end
   end
 
   # Keyword required added.
   class B11
     # Run.
-    def run(a); end
+    def run(a, need:); end
   end
 
   # Public to private.
   class B12
     # Run.
     def run; end
+    private :run
   end
 
   # Public to protected.
   class B13
     # Run.
     def run; end
+    protected :run
   end
 
   # Class method removed.
   class B14
-    # Gone.
-    def self.gone; end
     # Kept.
     def self.kept; end
   end
 
   # Superclass changed.
-  class B15 < OldParent
+  class B15 < NewParent
     # Own.
     def own; end
   end
 
   # Include removed.
   class B16
-    include Helper
     # Own.
     def own; end
   end
 
   # Class to module.
-  class B17
+  module B17
     # Run.
     def run; end
   end
 
   # Nested class removed.
   class B18
-    # Inner.
-    class Inner
-      # Run.
-      def run; end
-    end
   end
 
   # Positional removed.
   class B19
     # Run.
-    def run(a, b); end
+    def run(a); end
   end
 
   # Positional to required keyword.
   class B20
     # Run.
-    def run(a, b); end
+    def run(a, b:); end
   end
 
   # Remove writer.
   class B21
-    # Value.
-    attr_writer :value
   end
 
   # Remove singleton method.
   module B22
-    # Gone.
-    def self.gone; end
   end
 
   # Constant removed from class.
   class B23
-    # Limit.
-    LIMIT = 3
     # Own.
     def own; end
   end
 
   # Remove operator.
   class B24
-    # Add.
-    def +(other); end
   end
 
   # Remove predicate.
   class B25
-    # Check.
-    def valid?; end
   end
 end
