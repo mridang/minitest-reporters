@@ -179,17 +179,19 @@ module SpikeApi
   # Block rename.
   class BlockRename
     # Run.
-    def run(a, &blk); end
+    def run(a, &callback); end
   end
 
   # Include add.
   class IncludeAdd
+    include Greeter
     # Own.
     def own; end
   end
 
   # Extend add.
   class ExtendAdd
+    extend ClassTools
     # Own.
     def own; end
   end
@@ -197,37 +199,47 @@ module SpikeApi
   # Gain optional.
   class GainOptional
     # Run.
-    def run(a); end
+    def run(*args); end
   end
 
   # Keyword required to opts.
   class KwReqToOpts
     # Run.
-    def run(a, flag:); end
+    def run(a, **opts); end
   end
 
   # Relax.
   class Relax
     # Run.
-    def run(a, b); end
+    def run(a, b = nil, **opts); end
   end
 
   # Private add.
   class PrivAdd
     # Public.
     def pub; end
+
+    private
+
+    # Hidden.
+    def hidden; end
   end
 
   # Protected add.
   class ProtAdd
     # Public.
     def pub; end
+
+    protected
+
+    # Guarded.
+    def guarded; end
   end
 
   # Private constant value.
   class PrivConst
     # Hidden.
-    HIDDEN = 1
+    HIDDEN = 2
     private_constant :HIDDEN
   end
 
@@ -235,39 +247,46 @@ module SpikeApi
   class NestedAdd
     # Own.
     def own; end
+
+    # Nested.
+    class Inner
+      # Inside.
+      def inside; end
+    end
   end
 
   # Struct add.
-  StructAdd = Struct.new(:x, :y)
+  StructAdd = Struct.new(:x, :y, :z)
 
   # Constant reorder.
   module ConstReorder
-    # One.
-    ONE = 1
     # Two.
     TWO = 2
+    # One.
+    ONE = 1
   end
 
   # Keyword reorder.
   class KwReorder
     # Run.
-    def run(a, one: 1, two: 2); end
+    def run(a, two: 2, one: 1); end
   end
 
   # Reader to def.
   class ReaderToDef
     # Value.
-    attr_reader :value
+    def value; end
   end
 
   # Explicit object.
-  class ExplicitObject
+  class ExplicitObject < Object
     # Run.
     def run; end
   end
 
   # Comparable add.
   class ComparableAdd
+    include Comparable
     # Compare.
     def <=>(other); end
   end
@@ -276,35 +295,47 @@ module SpikeApi
   class ClassMethodAdd
     # Own.
     def self.own; end
+
+    # Added.
+    def self.added; end
   end
 
   # Module function add.
   module ModFnAdd
     # Own.
     def self.own; end
+
+    # Added.
+    def self.added; end
   end
 
   # Alias method add.
   class AliasMethodAdd
     # Run.
     def run; end
+    alias_method :go, :run
   end
 
   # Default value.
   class DefaultValue
     # Run.
-    def run(a = 1); end
+    def run(a = 2); end
   end
 
   # Constant value.
   module ConstValue
     # Mode.
-    MODE = 'one'
+    MODE = 'two'
   end
 
   # Doc added to yield.
   class YieldDoc
     # Run.
+    #
+    # Yields each item.
+    #
+    # call-seq:
+    #   run { |item| ... } -> nil
     def run; end
   end
 
