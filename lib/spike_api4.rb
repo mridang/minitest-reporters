@@ -188,13 +188,13 @@ module Spike4
 
 
   # Parent that loses a method to its child.
-  class MoveDownParent
+  class MoveDownParent; end
+
+  # Child that gains the method.
+  class MoveDownChild < MoveDownParent
     # Moved down.
     def moved; end
   end
-
-  # Child that gains the method.
-  class MoveDownChild < MoveDownParent; end
 
 
   # Module with a method.
@@ -205,8 +205,6 @@ module Spike4
 
   # Class that stops including a module.
   class StopsInclude
-    include Mixed
-
     # Stays.
     def stays; end
   end
@@ -220,8 +218,6 @@ module Spike4
 
   # Class that stops extending a module.
   class StopsExtend
-    extend ClassApi2
-
     # Stays.
     def stays; end
   end
@@ -230,7 +226,7 @@ module Spike4
   # Class whose accessor becomes a reader.
   class AccessorToReader
     # The value.
-    attr_accessor :value
+    attr_reader :value
   end
 
 
@@ -238,15 +234,13 @@ module Spike4
   class AliasRemoved
     # New name.
     def new_name; end
-
-    alias_method :old_name, :new_name
   end
 
 
   # Class whose keyword parameter is renamed.
   class KwRenamed
     # Runs.
-    def run(size:); end
+    def run(length:); end
   end
 
 
@@ -256,9 +250,6 @@ module Spike4
 
     # Stays.
     def kept(a); end
-
-    # Goes.
-    def gone(a); end
   end
 
 
