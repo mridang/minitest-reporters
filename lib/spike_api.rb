@@ -197,13 +197,13 @@ module SpikeApi
   # Gain optional.
   class GainOptional
     # Run.
-    def run(a); end
+    def run(*args); end
   end
 
   # Keyword required to opts.
   class KwReqToOpts
     # Run.
-    def run(a, flag:); end
+    def run(a, **opts); end
   end
 
   # Relax.
@@ -310,21 +310,18 @@ module SpikeApi
 
   # Includes and extends.
   class IncExt
-    include Walker
-    extend ClassTools
     # Own.
     def own; end
   end
 
   # Composed module.
   module Composed
-    include Greeter
     # Own.
     def composed; end
   end
 
   # Dog.
-  class Dog < Animal
+  class Dog < Plant
     # Barks.
     def bark; end
   end
@@ -332,19 +329,19 @@ module SpikeApi
   # Positional to keyword.
   class PosToKw
     # Run.
-    def run(a, b); end
+    def run(a, b:); end
   end
 
   # Keyword to positional.
   class KwToPos
     # Run.
-    def run(a, b:); end
+    def run(a, b); end
   end
 
   # Splat to double splat.
   class SplatToDsplat
     # Run.
-    def run(*args); end
+    def run(**opts); end
   end
 
   # Accessor to writer.
