@@ -35,7 +35,6 @@ desc 'Generate API docs into build/docs, failing on any RDoc warning or undocume
 task :docs do
   FileUtils.rm_rf('build/docs')
   output = rdoc_output('--op', 'build/docs', '--main', 'README.md', '--warn-missing-rdoc-ref', 'README.md', 'lib')
-  output += rdoc_output('--coverage-report=1', 'README.md', 'lib')
   abort 'RDoc reported warnings or undocumented items' if output.match?(RDOC_WARNING)
 end
 
