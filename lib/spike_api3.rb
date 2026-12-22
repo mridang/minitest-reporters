@@ -14,8 +14,6 @@ module Spike3
     # Kept.
     def keep_m; end
 
-    # Goes.
-    def helper_m; end
   end
 
   # Parent for new subclasses.
@@ -94,87 +92,49 @@ module Spike3
 
   # Breaking subject.
   class Svc
-    # Legacy.
-    def legacy; end
-
-    # Legacy class method.
-    def self.legacy_cm; end
-
     # Run.
-    def run3(a); end
+    def run3(a, b); end
 
     # Sync.
-    def sync(a, b = 1); end
+    def sync(a, b); end
 
     # Configure.
-    def conf(flag: true); end
+    def conf(enabled: true); end
 
     # Mode.
-    def mode(m: 1); end
+    def mode(m:); end
 
     # Many.
-    def many(a, *rest); end
+    def many(a); end
 
     # Flexible.
-    def flex(a, **opts); end
-
-    # Old limit.
-    OLD_LIMIT = 10
+    def flex(a); end
 
     # Kept limit.
     NEW_LIMIT = 20
-
-    # Helper class.
-    class Helper
-      # Go.
-      def go; end
-    end
-
-    # Read only.
-    attr_reader :readonly_attr
 
     # Kept attr.
     attr_reader :kept_attr
 
     # Public to private.
     def pubpriv; end
-
-    # Save.
-    def save!; end
+    private :pubpriv
 
     # Original.
     def orig3; end
 
-    # Alias for orig.
-    alias_method :old_alias3, :orig3
-
     # Build.
-    def self.build3(a); end
+    def self.build3(a, key:); end
 
     # Singleton block.
     class << self
-      # Singleton gone.
-      def single_gone; end
-
       # Singleton kept.
       def single_kept; end
     end
   end
 
-  # Class to be removed.
-  class Svc3Gone
-    # Run.
-    def run; end
-  end
-
-  # Module to be removed.
-  module Svc3Mod
-    # Run.
-    def run; end
-  end
-
   # Class to be renamed.
-  class OldName3
+  class NewName3
     # Run.
     def run; end
   end
