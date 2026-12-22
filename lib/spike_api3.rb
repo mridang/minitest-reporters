@@ -27,60 +27,83 @@ module Spike3
   # Non-breaking subject.
   class Widgets
     # Render.
-    def render(a); end
+    def render(a, *more); end
 
     # Fetch.
-    def fetch(id); end
+    def fetch(id, timeout: 5); end
 
     # Build.
-    def build(a, b); end
+    def build(a, b = nil); end
 
     # Find.
-    def find(name:); end
+    def find(name: nil); end
 
     # Send to.
-    def send_to(target); end
+    def send_to(destination); end
 
     # Each item.
-    def each_item(a); end
+    def each_item(a, &block); end
 
     # Options.
-    def opts(a); end
+    def opts(a, **options); end
 
     # Create.
-    def self.create(a); end
+    def self.create(a, b = 1); end
 
     # Create many.
-    def self.create_many(a, b); end
+    def self.create_many(a, b = nil); end
 
     # Stays constant.
     STAYS = 1
 
-    # Body change.
-    def compute
-      1
+    # Added constant.
+    ADDED = 2
+
+    # Added reader.
+    attr_reader :added_reader
+
+    # Added alias.
+    alias_method :render_alias, :render
+
+    # Added nested class.
+    class Inner3
+      # Go.
+      def go; end
     end
 
-    # Old description.
+    # Added method.
+    def extra3; end
+
+    # Added class method.
+    def self.default3; end
+
+    # Added private method.
+    def added_private; end
+    private :added_private
+
+    # Body change.
+    def compute
+      2
+    end
+
+    # New description.
     def describe; end
 
     # Shared.
     def shared; end
-    protected :shared
 
     # Helper.
     def helper; end
-    private :helper
 
     # Private rename.
-    def hidden_old; end
-    private :hidden_old
-
-    # First.
-    def first3; end
+    def hidden_new; end
+    private :hidden_new
 
     # Second.
     def second3; end
+
+    # First.
+    def first3; end
 
     # Third.
     def third3; end
@@ -88,8 +111,28 @@ module Spike3
 
   # Class that gains a mixin.
   class Gizmo
+    include Mixin3
+
     # Own.
     def own3; end
+  end
+
+  # Brand new class.
+  class BrandNew3
+    # Run.
+    def run; end
+  end
+
+  # Brand new module.
+  module Tools3
+    # Run.
+    def run; end
+  end
+
+  # New subclass.
+  class Child3 < Parent3
+    # Own.
+    def own; end
   end
 
   # Breaking subject.
