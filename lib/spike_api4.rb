@@ -91,19 +91,22 @@ module Spike4
   # Class whose constructor gains an optional parameter.
   class InitOpt
     # Builds it.
-    def initialize(a); end
+    def initialize(a, b = nil); end
   end
 
 
   # Class whose constructor gains an optional keyword.
   class InitKw
     # Builds it.
-    def initialize(a); end
+    def initialize(a, scale: 1); end
   end
 
 
   # Class that gains a class method.
   class GainsClassMethod
+    # Gained.
+    def self.build; end
+
     # Stays.
     def stays; end
   end
@@ -111,19 +114,25 @@ module Spike4
 
   # Class that gains a nested class.
   class GainsNested
+    # Nested class.
+    class Inner
+      # Runs.
+      def run; end
+    end
+
     # Stays.
     def stays; end
   end
 
 
-  # First of two classes.
-  class OrderOne
+  # Second of two classes.
+  class OrderTwo
     # Runs.
     def run; end
   end
 
-  # Second of two classes.
-  class OrderTwo
+  # First of two classes.
+  class OrderOne
     # Runs.
     def run; end
   end
@@ -132,7 +141,7 @@ module Spike4
   # Class whose constant gets frozen.
   class FrozenConst
     # The names.
-    NAMES = %w[a b]
+    NAMES = %w[a b].freeze
   end
 
 
@@ -142,8 +151,8 @@ module Spike4
     def self.stays; end
 
     # Private helper.
-    def self.helper_old; end
-    private_class_method :helper_old
+    def self.helper_new; end
+    private_class_method :helper_new
   end
 
 
@@ -153,7 +162,7 @@ module Spike4
     def stays; end
 
     # Private helper.
-    def inner(a); end
+    def inner(a, b, c:); end
     private :inner
   end
 
@@ -162,19 +171,21 @@ module Spike4
   class ExposedConst
     # Hidden value.
     SECRET = 3
-    private_constant :SECRET
   end
 
 
   # Class whose reader becomes an accessor.
   class ReaderToAccessor
     # The value.
-    attr_reader :value
+    attr_accessor :value
   end
 
 
   # Class that gains a constant.
   class GainsConstant
+    # Gained.
+    LIMIT = 5
+
     # Stays.
     def stays; end
   end
@@ -184,6 +195,10 @@ module Spike4
   class GainsPrivate
     # Stays.
     def stays; end
+
+    # Private helper.
+    def helper(a); end
+    private :helper
   end
 
 
