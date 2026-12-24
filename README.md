@@ -50,7 +50,7 @@ MinitestPlus::BetterCoverage.new(
 
 ##### Why?
 
-The built-in `Minitest::Reporters::JUnitReporter` writes one XML file per test class (e.g. `TEST-CalculatorTest.xml`, `TEST-StringTest.xml`, ...). Most CI test-result consumers — GitHub Actions test annotators, Buildkite test analytics, CircleCI insights, etc. — expect a **single** combined artefact. `BetterJUnit` emits exactly that: one `<testsuites>` document containing every `<testsuite>`, with the same field set as the upstream reporter (so it stays interoperable with every standard JUnit consumer).
+The built-in `Minitest::Reporters::JUnitReporter` writes one XML file per test class (e.g. `TEST-CalculatorTest.xml`, `TEST-StringTest.xml`, ...). Most CI test-result consumers — GitHub Actions test annotators, Buildkite test analytics, CircleCI insights, etc. — expect a **single** combined artefact. `BetterJUnit` emits exactly that: one `<testsuites>` document containing every `<testsuite>`, with the fields of the upstream reporter (so it stays interoperable with every standard JUnit consumer) plus `line` on each test case.
 
 In your `test/test_helper.rb`:
 
@@ -64,6 +64,12 @@ Minitest::Reporters.use! [
 ```
 
 The combined report is written to `test/reports/junit.xml` by default.
+
+Each `<testcase>` carries these location attributes:
+
+- `file`: the file that defines the test. For a test included from a module, this is the module's file.
+- `lineno`: the line of the test's `def`.
+- `line`: the failing line, which is the innermost backtrace frame in `file`. A failure inside a helper in another file is reported at the calling line. It equals `lineno` if the test passed or no such frame is available.
 
 #### Options
 
@@ -87,12 +93,12 @@ MinitestPlus::BetterJUnit.new(path: 'out/deeply/nested/results/my-custom-junit.x
 <?xml version="1.0" encoding="UTF-8"?>
 <testsuites>
   <testsuite name="CalculatorTest" filepath="test/calculator_test.rb" skipped="0" failures="0" errors="0" tests="2" assertions="2" time="0.000021">
-    <testcase name="test_addition" lineno="6" classname="CalculatorTest" assertions="1" time="0.000018" file="test/calculator_test.rb"/>
-    <testcase name="test_subtraction" lineno="10" classname="CalculatorTest" assertions="1" time="0.000003" file="test/calculator_test.rb"/>
+    <testcase name="test_addition" lineno="6" line="6" classname="CalculatorTest" assertions="1" time="0.000018" file="test/calculator_test.rb"/>
+    <testcase name="test_subtraction" lineno="10" line="10" classname="CalculatorTest" assertions="1" time="0.000003" file="test/calculator_test.rb"/>
   </testsuite>
   <testsuite name="StringTest" filepath="test/string_test.rb" skipped="0" failures="0" errors="0" tests="2" assertions="2" time="0.000010">
-    <testcase name="test_reverse" lineno="10" classname="StringTest" assertions="1" time="0.000007" file="test/string_test.rb"/>
-    <testcase name="test_upcase" lineno="6" classname="StringTest" assertions="1" time="0.000003" file="test/string_test.rb"/>
+    <testcase name="test_reverse" lineno="10" line="10" classname="StringTest" assertions="1" time="0.000007" file="test/string_test.rb"/>
+    <testcase name="test_upcase" lineno="6" line="6" classname="StringTest" assertions="1" time="0.000003" file="test/string_test.rb"/>
   </testsuite>
 </testsuites>
 ```
