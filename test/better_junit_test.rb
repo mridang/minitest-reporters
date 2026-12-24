@@ -4,6 +4,41 @@ require_relative 'test_helper'
 require 'tmpdir'
 require 'rexml/document'
 require_relative '../lib/better_junit'
+require_relative 'support/failure_helper'
+require_relative 'support/shared_tests'
+
+# Tests that are run by hand to get real results, so most of them fail on purpose.
+class JUnitSampleTest < Minitest::Test
+  include FailureHelper
+  include SharedTests
+
+  def test_passes
+    assert_equal 1, 1
+  end
+
+  def test_fails
+    assert_equal 1, 2
+  end
+
+  def test_fails_in_helper
+    assert_positive(-1)
+  end
+
+  def test_raises
+    raise ArgumentError, 'kaboom'
+  end
+
+  def test_raises_in_helper
+    explode
+  end
+
+  def test_fails_without_locations
+    error = ArgumentError.new('kaboom')
+    error.set_backtrace(["#{__FILE__}:1:in 'nowhere'"])
+    raise error
+  end
+end
+Minitest::Runnable.runnables.delete(JUnitSampleTest)
 
 # rubocop:disable-next Metrics/ClassLength
 class BetterJUnitTest < Minitest::Test
@@ -247,6 +282,60 @@ class BetterJUnitTest < Minitest::Test
     assert_nil testcase.elements['skipped']
   end
 
+  def test_build_xml_reports_the_def_line_for_a_passing_test
+    testcase = sample_testcase(:test_passes)
+
+    assert_equal def_line(:test_passes), testcase['line']
+  end
+
+  def test_build_xml_reports_the_failing_assertion_line
+    testcase = sample_testcase(:test_fails)
+
+    assert_equal def_line(:test_fails, offset: 1), testcase['line']
+  end
+
+  def test_build_xml_keeps_lineno_as_the_def_line_for_a_failed_test
+    testcase = sample_testcase(:test_fails)
+
+    assert_equal def_line(:test_fails), testcase['lineno']
+  end
+
+  def test_build_xml_reports_the_calling_line_for_a_failure_in_a_helper
+    testcase = sample_testcase(:test_fails_in_helper)
+
+    assert_equal def_line(:test_fails_in_helper, offset: 1), testcase['line']
+  end
+
+  def test_build_xml_reports_the_raising_line_for_an_error
+    testcase = sample_testcase(:test_raises)
+
+    assert_equal def_line(:test_raises, offset: 1), testcase['line']
+  end
+
+  def test_build_xml_reports_the_calling_line_for_an_error_in_a_helper
+    testcase = sample_testcase(:test_raises_in_helper)
+
+    assert_equal def_line(:test_raises_in_helper, offset: 1), testcase['line']
+  end
+
+  def test_build_xml_reports_the_def_line_when_there_are_no_backtrace_locations
+    testcase = sample_testcase(:test_fails_without_locations)
+
+    assert_equal def_line(:test_fails_without_locations), testcase['line']
+  end
+
+  def test_build_xml_reports_the_module_file_for_an_included_test
+    testcases = sample_testcases(:test_passes, :test_shared)
+
+    assert_equal 'test/support/shared_tests.rb', testcases.last['file']
+  end
+
+  def test_build_xml_reports_the_failing_line_in_the_module_file
+    testcase = sample_testcase(:test_shared)
+
+    assert_equal def_line(:test_shared, offset: 1), testcase['line']
+  end
+
   # rubocop:disable-next Metrics/MethodLength, Metrics/AbcSize
   def test_report_writes_well_formed_file_to_configured_path
     Dir.mktmpdir do |dir|
@@ -277,5 +366,20 @@ class BetterJUnitTest < Minitest::Test
         assert_path_exists File.join(dir, 'test/reports/junit.xml')
       end
     end
+  end
+
+  private
+
+  def sample_testcases(*names)
+    @reporter.tests = names.map { |name| JUnitSampleTest.new(name.to_s).run }
+    REXML::Document.new(@reporter.send(:build_xml)).root.elements.to_a('testsuite/testcase').map(&:attributes)
+  end
+
+  def sample_testcase(name)
+    sample_testcases(name).first
+  end
+
+  def def_line(name, offset: 0)
+    (JUnitSampleTest.instance_method(name).source_location.last + offset).to_s
   end
 end

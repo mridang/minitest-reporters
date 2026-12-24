@@ -66,7 +66,7 @@ module MinitestPlus
 
       xml.testsuite(attrs) do
         tests.each do |test|
-          xml.testcase(testcase_attributes(test, suite, file_path)) do
+          xml.testcase(testcase_attributes(test, suite)) do
             message = xml_message_for(test)
             xml << message if message
             xml << xml_attachment_for(test) if test.respond_to?('metadata') && test.metadata[:failure_screenshot_path]
@@ -86,11 +86,21 @@ module MinitestPlus
       attrs
     end
 
-    def testcase_attributes(test, suite, file_path)
+    def testcase_attributes(test, suite)
       {
-        name: test.name, lineno: get_source_location(test).last, classname: suite.name,
-        assertions: test.assertions, time: test.time, file: file_path.to_s
+        name: test.name, lineno: get_source_location(test).last, line: failing_line(test), classname: suite.name,
+        assertions: test.assertions, time: test.time, file: get_relative_path(test).to_s
       }
+    end
+
+    # Line of the innermost backtrace frame in the test's own file, so a failure inside a helper in
+    # another file is reported at the calling line. Falls back to the line of the +def+ when the test
+    # passed or no frame is available.
+    def failing_line(test)
+      file, definition_line = get_source_location(test)
+      frames = test.failure&.error&.backtrace_locations
+      frame = frames&.find { |location| location.path == file }
+      frame ? frame.lineno : definition_line
     end
 
     def xml_attachment_for(test)
